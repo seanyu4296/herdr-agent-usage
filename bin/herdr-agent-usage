@@ -214,6 +214,7 @@ api_spend() {
 label_for() {
   case "$1" in
     five_hour) printf 'Session (5h)' ;;
+    five_hour:*) printf '5h · %s' "${1#five_hour:}" ;;
     seven_day) printf 'Week · all models' ;;
     seven_day_*) local m="${1#seven_day_}"; printf 'Week · %s' "$(printf '%s' "${m:0:1}" | tr a-z A-Z)${m:1}" ;;
     week:*) printf 'Week · %s' "${1#week:}" ;;
@@ -243,6 +244,7 @@ abs_time() { # epoch -> "3:30pm" today, "Wed 6:00pm" otherwise
 short_label() {
   case "$1" in
     five_hour) printf '5h' ;;
+    five_hour:*) printf '%s 5h' "${1#five_hour:}" ;;
     seven_day) printf 'wk' ;;
     seven_day_*) local m="${1#seven_day_}"; printf '%s' "$(printf '%s' "${m:0:1}" | tr a-z A-Z)${m:1}" ;;
     week:*) printf '%s' "${1#week:}" ;;
@@ -329,7 +331,7 @@ agy_state() { # "<state>\t<detail>" when quota is unavailable
 # the dashboard, where four buckets fit.
 agy_bar() {
   local rows
-  rows=$(agy_windows | awk -F'\t' '$1 !~ /^week:/')
+  rows=$(agy_windows | awk -F'\t' '$1 == "five_hour" || $1 == "seven_day"')
   [ -n "$rows" ] || return 0
   usage_bar "$GLYPH_AGY" <<< "$rows"
 }

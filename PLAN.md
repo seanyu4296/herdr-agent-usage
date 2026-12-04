@@ -8,7 +8,7 @@ What is shipped, in flight, blocked, and parked. Last updated 2026-11-24.
 | --- | --- | --- |
 | 1 | Claude Code usage | shipped |
 | 2 | Codex usage | shipped |
-| 3 | Antigravity usage | shipped, one task blocked |
+| 3 | Antigravity usage | shipped |
 | 4 | Usage guard | spec verified, not implemented |
 
 All three readers share the focused-pane dispatch and the bar/dashboard renderer, shipped with the first epic (`4711655`).
@@ -39,7 +39,7 @@ Output: `Codex used · 5h 24% ↻8:31pm · wk 1% ↻Tue 5:16pm`
 - [x] Cache-only tab bar with a detached background refresh (the CLI takes 2.6s per call)
 - [x] Explicit failure states instead of silence: `ineligible`, `unauthenticated`, `pending`, raw error
 - [x] Tab bar carries the primary model group; the dashboard carries every bucket
-- [ ] Verify the shape of a successful `/usage` response — blocked, see Blocked
+- [x] Verify the shape of a successful `/usage` response — verified against live `agy -p "/usage" --output-format json` (`command.data.groups[].buckets[]`)
 - [x] Source row and endpoint documented in [`docs/usage-sources.md`](docs/usage-sources.md)
 
 ### Epic 4 — Usage guard
@@ -63,8 +63,7 @@ Spec: [`docs/guard-spec.md`](docs/guard-spec.md). Evidence: [`docs/guard-finding
 
 ## Blocked
 
-- **The successful Antigravity `/usage` response is unverified** (task in Epic 3). Google refuses the signed-in account by location, and the quota backend answers `403 PERMISSION_DENIED`, so there is no quota to read and `parse_quota` runs only against a synthetic fixture. Unblocks with an eligible account or a VPN. Until then the `agy` tab-bar slot stays blank and the dashboard states the reason.
-- **Antigravity guard hooks are unverifiable for the same reason.** The hooks contract is confirmed from the CLI's bundled `docs/hooks.md`, but no hook has been executed. Epic 4 phase 4 is written blind and its acceptance criteria cannot be met until an eligible account exists.
+- **Antigravity guard hooks are still unverified.** The hooks contract is confirmed from the CLI's bundled `docs/hooks.md`, but no hook has been executed yet. Epic 4 phase 4 remains untested until a hook is installed and run.
 
 ## Ideas
 
