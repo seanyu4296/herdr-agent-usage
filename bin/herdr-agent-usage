@@ -257,8 +257,8 @@ short_label() {
 # file or the environment. Maple Mono carries the Geometric Shapes block
 # (◆ ◇ ● ○ ◉ ◎) but no Dingbats, so ✳ comes from a fallback font.
 GLYPH_CLAUDE=${GLYPH_CLAUDE:-✳}
-GLYPH_CODEX=${GLYPH_CODEX:-codex}
-GLYPH_AGY=${GLYPH_AGY:-antigravity}
+GLYPH_CODEX=${GLYPH_CODEX:-cdx}
+GLYPH_AGY=${GLYPH_AGY:-agy}
 
 # Tab-bar severity: "!!" after a percentage above BAR_HOT, nothing otherwise.
 # (The tab bar renders no ANSI colors; BAR_WARN still drives the dashboard's

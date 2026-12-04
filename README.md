@@ -4,10 +4,11 @@ Subscription usage for the coding agent in the **focused** Herdr pane, in one ta
 
 ```text
 ✳ 5h 39% ↻2:30pm · wk 18% ↻Mon 5:00pm
-codex 5h 24% ↻3:11pm · wk 1% ↻Fri 3:36pm
+cdx 5h 24% ↻3:11pm · wk 1% ↻Fri 3:36pm
+agy 5h 7% ↻9:22pm · wk 2% ↻Fri 4:22pm
 ```
 
-Claude is identified by a mark; Codex and Antigravity by name, since neither has a glyph worth using. Each entry stays short either way.
+Claude is identified by a mark; Codex and Antigravity by short names (`cdx`, `agy`), since neither has a glyph worth using. Each entry stays short either way.
 
 ## Features
 
@@ -94,8 +95,8 @@ CODEX_BIN=codex  # codex binary used for the rate-limits read
 # Mono has the Geometric Shapes block (◆ ◇ ● ○ ◉ ◎) but no Dingbats, so the
 # default ✳ is drawn by a fallback font. Codex and Antigravity use plain words.
 GLYPH_CLAUDE='✳'
-GLYPH_CODEX='codex'
-GLYPH_AGY='antigravity'
+GLYPH_CODEX='cdx'
+GLYPH_AGY='agy'
 ```
 
 ## How it works
